@@ -29,7 +29,15 @@ st.write("Upload your own course materials, ask questions, and create a focused 
 
 with st.sidebar:
     st.header("⚙️ Gemini setup")
-    api_key = st.text_input("Gemini API key", type="password", help="Get a key from Google AI Studio. Never upload your key to GitHub.")
+
+    try:
+        api_key = st.secrets["GEMINI_API_KEY"]
+    except Exception:
+        api_key = ""
+
+    if not api_key:
+        api_key = st.text_input("Gemini API key", type="password")
+
     model_name = st.text_input("Gemini model", value="gemini-3.8-flash")
     st.caption("Your API key is used only for this running session.")
     st.divider()

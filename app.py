@@ -45,55 +45,83 @@ with st.sidebar:
     st.caption("Use sample/course materials only. Do not upload personal, patient, or confidential data.")
 
 
+
 st.markdown("""
 <style>
-.stApp {
-    background-color: #F3F6FC;
-    color: #172554;
+
+/* Main page background */
+.stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"] {
+    background: #F7F9FE !important;
+    color: #172554 !important;
 }
 
-.stApp p, .stApp label, .stApp .stMarkdown,
-.stApp .stCaption {
-    color: #263653 !important;
+/* Main content area */
+[data-testid="stMain"] .block-container {
+    background: #F7F9FE !important;
 }
 
-.stApp h1, .stApp h2, .stApp h3, .stApp h4 {
-    color: #142B50 !important;
-    font-weight: 700;
+/* All normal text and descriptions */
+.stApp p,
+.stApp label,
+.stApp [data-testid="stMarkdownContainer"] p,
+.stApp [data-testid="stCaptionContainer"] p,
+.stApp li {
+    color: #334155 !important;
 }
 
+/* Headings */
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp h4 {
+    color: #17365D !important;
+    font-weight: 700 !important;
+}
+
+/* Sidebar */
 [data-testid="stSidebar"] {
-    background-color: #E5EDF8;
+    background: #EAF1FB !important;
 }
 
-[data-testid="stSidebar"] p,
-[data-testid="stSidebar"] label,
-[data-testid="stSidebar"] span,
-[data-testid="stSidebar"] h1,
-[data-testid="stSidebar"] h2,
-[data-testid="stSidebar"] h3 {
-    color: #172B4D !important;
+[data-testid="stSidebar"] * {
+    color: #243B5A !important;
 }
 
+/* Tabs */
+.stTabs [data-baseweb="tab"] {
+    color: #243B5A !important;
+}
+
+.stTabs [aria-selected="true"] {
+    color: #2563EB !important;
+}
+
+/* Input boxes */
 .stTextInput input,
 .stTextArea textarea,
 .stNumberInput input {
-    background-color: #FFFFFF !important;
+    background: #FFFFFF !important;
     color: #172554 !important;
     -webkit-text-fill-color: #172554 !important;
     caret-color: #172554 !important;
     border: 1px solid #B8C9E2 !important;
+    border-radius: 9px !important;
 }
 
+/* Placeholder */
 .stTextInput input::placeholder,
 .stTextArea textarea::placeholder {
-    color: #718096 !important;
+    color: #64748B !important;
     opacity: 1 !important;
 }
 
+/* Buttons */
 .stButton button {
-    background-color: #2563EB !important;
+    background: #2563EB !important;
     color: #FFFFFF !important;
+    border: none !important;
     border-radius: 9px !important;
 }
 
@@ -101,11 +129,19 @@ st.markdown("""
     color: #FFFFFF !important;
 }
 
+/* File uploader */
 [data-testid="stFileUploader"] {
-    background-color: #FFFFFF;
-    border-radius: 10px;
-    padding: 10px;
+    background: #FFFFFF !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 10px !important;
+    padding: 10px !important;
 }
+
+/* Dividers */
+hr {
+    border-color: #CBD5E1 !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 

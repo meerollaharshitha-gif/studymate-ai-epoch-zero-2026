@@ -44,6 +44,71 @@ with st.sidebar:
     st.markdown("**Privacy note**")
     st.caption("Use sample/course materials only. Do not upload personal, patient, or confidential data.")
 
+
+st.markdown("""
+<style>
+.stApp {
+    background-color: #F3F6FC;
+    color: #172554;
+}
+
+.stApp p, .stApp label, .stApp .stMarkdown,
+.stApp .stCaption {
+    color: #263653 !important;
+}
+
+.stApp h1, .stApp h2, .stApp h3, .stApp h4 {
+    color: #142B50 !important;
+    font-weight: 700;
+}
+
+[data-testid="stSidebar"] {
+    background-color: #E5EDF8;
+}
+
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+    color: #172B4D !important;
+}
+
+.stTextInput input,
+.stTextArea textarea,
+.stNumberInput input {
+    background-color: #FFFFFF !important;
+    color: #172554 !important;
+    -webkit-text-fill-color: #172554 !important;
+    caret-color: #172554 !important;
+    border: 1px solid #B8C9E2 !important;
+}
+
+.stTextInput input::placeholder,
+.stTextArea textarea::placeholder {
+    color: #718096 !important;
+    opacity: 1 !important;
+}
+
+.stButton button {
+    background-color: #2563EB !important;
+    color: #FFFFFF !important;
+    border-radius: 9px !important;
+}
+
+.stButton button p {
+    color: #FFFFFF !important;
+}
+
+[data-testid="stFileUploader"] {
+    background-color: #FFFFFF;
+    border-radius: 10px;
+    padding: 10px;
+}
+</style>
+""", unsafe_allow_html=True)
+
 def extract_file(uploaded_file) -> List[Dict]:
     name = uploaded_file.name
     data = uploaded_file.getvalue()

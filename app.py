@@ -47,102 +47,89 @@ with st.sidebar:
 
 
 st.markdown("""
+
 <style>
-
-/* Main page background */
-.stApp,
-[data-testid="stAppViewContainer"],
-[data-testid="stMain"] {
-    background: #F7F9FE !important;
-    color: #172554 !important;
+/* Main application background */
+.stApp {
+    background: #F4F7FC !important;
+    color: #263653 !important;
 }
 
-/* Main content area */
-[data-testid="stMain"] .block-container {
-    background: #F7F9FE !important;
+/* Sidebar */
+[data-testid="stSidebar"] {
+    background: #E8EFF9 !important;
 }
 
-/* All normal text and descriptions */
+/* StudyMate AI top banner */
+.hero {
+    padding: 30px;
+    border: 1px solid #C6D8F2;
+    border-radius: 20px;
+    background: linear-gradient(110deg, #E2EDFF, #EEF0FF) !important;
+}
+
+/* Main title */
+.hero h1 {
+    font-size: 2.5rem;
+    margin: 0;
+    color: #142B50 !important;
+    font-weight: 800;
+}
+
+/* Tagline */
+.hero p {
+    color: #31527B !important;
+    font-size: 1.05rem;
+    margin-bottom: 0;
+}
+
+/* Muted descriptions */
+.smallmuted {
+    color: #526783 !important;
+}
+
+/* General text */
 .stApp p,
-.stApp label,
-.stApp [data-testid="stMarkdownContainer"] p,
-.stApp [data-testid="stCaptionContainer"] p,
-.stApp li {
-    color: #334155 !important;
+.stApp label {
+    color: #334155;
 }
 
 /* Headings */
 .stApp h1,
 .stApp h2,
-.stApp h3,
-.stApp h4 {
+.stApp h3 {
     color: #17365D !important;
-    font-weight: 700 !important;
 }
 
-/* Sidebar */
-[data-testid="stSidebar"] {
-    background: #EAF1FB !important;
+/* Buttons */
+.stButton > button {
+    border-radius: 10px;
+    font-weight: 700;
+    background: #2563EB !important;
+    color: white !important;
+    border: none !important;
 }
 
-[data-testid="stSidebar"] * {
-    color: #243B5A !important;
+.stButton > button p {
+    color: white !important;
+}
+
+/* Question and revision inputs */
+.stTextInput input,
+.stTextArea textarea,
+.stNumberInput input {
+    background: white !important;
+    color: #172554 !important;
+    -webkit-text-fill-color: #172554 !important;
+    caret-color: #172554 !important;
 }
 
 /* Tabs */
 .stTabs [data-baseweb="tab"] {
     color: #243B5A !important;
 }
-
-.stTabs [aria-selected="true"] {
-    color: #2563EB !important;
-}
-
-/* Input boxes */
-.stTextInput input,
-.stTextArea textarea,
-.stNumberInput input {
-    background: #FFFFFF !important;
-    color: #172554 !important;
-    -webkit-text-fill-color: #172554 !important;
-    caret-color: #172554 !important;
-    border: 1px solid #B8C9E2 !important;
-    border-radius: 9px !important;
-}
-
-/* Placeholder */
-.stTextInput input::placeholder,
-.stTextArea textarea::placeholder {
-    color: #64748B !important;
-    opacity: 1 !important;
-}
-
-/* Buttons */
-.stButton button {
-    background: #2563EB !important;
-    color: #FFFFFF !important;
-    border: none !important;
-    border-radius: 9px !important;
-}
-
-.stButton button p {
-    color: #FFFFFF !important;
-}
-
-/* File uploader */
-[data-testid="stFileUploader"] {
-    background: #FFFFFF !important;
-    border: 1px solid #CBD5E1 !important;
-    border-radius: 10px !important;
-    padding: 10px !important;
-}
-
-/* Dividers */
-hr {
-    border-color: #CBD5E1 !important;
-}
-
 </style>
+
 """, unsafe_allow_html=True)
 
 def extract_file(uploaded_file) -> List[Dict]:
